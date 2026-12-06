@@ -39,7 +39,7 @@ menus:
 
 params:
   title: "Denis Mikhalev"
-  description: "C# / .NET Software Engineer with 7+ years of experience"
+  description: "AI Engineer building LLM agents, evals and model gateways, with 7+ years of backend engineering"
   favicon: "/fav.png"
   useBootstrapCDN: false
   # Loads /style.css — see static/style.css for what it overrides.
@@ -66,8 +66,8 @@ params:
     enable: true
     intro: "Hi, my name is"
     title: "Denis Mikhalev."
-    subtitle: "Senior Software Engineer (C# / Go)"
-    content: "7+ years building high-performance distributed systems and scalable microservices with C#, Go and Azure. Focused on performance optimization, system resilience, and maintainable architecture."
+    subtitle: "AI Engineer"
+    content: "I build LLM-based systems: agents that act on real business data, with the evals, guardrails and cost controls needed to trust them. Backed by 7+ years of backend engineering on distributed systems."
     image: /images/photo.jpg
     bottomImage:
       enable: true
@@ -95,43 +95,87 @@ params:
     title: "About Me"
     image: "/images/photo.jpg"
     content: |-
-      C# and Go developer with 7+ years of experience in full-cycle software development — from gathering requirements to delivering scalable, high-performance applications with CI/CD and high test coverage.
+      AI engineer with a backend core. I design and build LLM systems end to end: agent runtimes, tool contracts, model gateways, evals and the guardrails around them — together with the backend they stand on: queues, storage, multi-tenancy and observability.
 
-      I have worked on large-scale projects at **Litmos**, **Bosch (ETAS)**, and **Citibank**, focusing on architecture, building services from scratch, feature development, and performance optimization. I have collaborated with teams from the USA, Germany, and Australia.
+      Right now I am building **Workforix**, a platform of AI agent teams for marketplace sellers. I also built **Voicetrics**, an AI call-analytics SaaS. On both I am the technical owner, responsible for the architecture and the code.
 
-      Based in **Alanya, Turkey** | Open to relocation & remote work.
+      Behind that are 7+ years of backend engineering on large-scale projects at **Litmos**, **Bosch (ETAS)**, and **Citibank**: building services from scratch, integrations and performance optimization, with teams from the USA, Germany, and Australia.
+
+      Based between **Tbilisi, Georgia** and **Alanya, Turkey** | Open to relocation & remote work.
     skills:
       enable: true
       title: "Core technologies:"
       items:
-        - "C# / .NET Core"
+        - "LLM Agents & Tool Calling"
+        - "Evals & LLM-as-Judge"
+        - "Model Routing & Fallbacks"
+        - "Guardrails & Human-in-the-Loop"
+        - "Agent Memory (pgvector)"
+        - "LLM Observability (Langfuse)"
+        - "Prompt Caching & Cost Control"
+        - "Speech-to-Text Pipelines"
+        - "TypeScript / Node.js"
+        - "Python / FastAPI"
+        - "C# / .NET / ASP.NET Core"
         - "Go"
-        - "ASP.NET Core"
-        - "Microservices"
-        - "Event-Driven Architecture"
-        - "Distributed Systems"
-        - "Performance Optimization"
-        - "System Integration"
-        - "Microsoft Azure"
-        - "Azure Functions"
-        - "Azure AI"
-        - "CQRS / MediatR"
+        - "Temporal"
+        - "PostgreSQL / ClickHouse"
         - "MS SQL Server"
-        - "Cosmos DB"
-        - "Redis"
-        - "CI/CD"
+        - "Microsoft Azure / Azure AI"
+        - "Distributed Systems"
+        - "Event-Driven Architecture"
+        - "Multi-Tenant SaaS"
+        - "System Integration"
+        - "Performance Optimization"
+        - "OpenTelemetry / Grafana"
+        - "Docker / CI/CD"
         - "REST APIs"
-        - "Razor"
-        - "JavaScript"
-        - "Accessibility (WCAG)"
-        - "Test Automation"
-        - "Python"
-        - "FastAPI"
-        - "LLM Integration"
 
   experience:
     enable: true
     items:
+      # Workforix and Voicetrics are own products built alongside the full-time role.
+      # Every figure below was counted in the product repositories on 2026-12-06 and is repeated
+      # in the Workforix project card and in content/resume.md: recount before changing them,
+      # and change all three.
+      - company: "Workforix"
+        companyUrl: "https://workforix.ru"
+        jobs:
+          - name: "AI Engineer & Technical Owner"
+            date: "Oct 2026 - Present"
+            info:
+              content: "Own product, pre-launch: AI agent teams for marketplace sellers"
+            content: |
+              A platform where teams of AI agents work with a seller's marketplace data — on a schedule, on events and on request — and take important actions only after a human approves. Own product, pre-launch; I am responsible for the architecture and the code.
+
+              - Designed and built the agent runtime: an LLM tool-calling loop inside **Temporal** workflows, where a task is a workflow, each model or tool call is an activity and a human approval is a signal — a run resumes from the same step after a worker crash.
+              - Built a **model gateway** over 6 providers and 19 models (Anthropic, OpenAI, Qwen, DeepSeek, Yandex, GigaChat): an agent asks for a tier, not a model; the gateway picks a fallback chain allowed for the data class, enforces budgets and records the token cost of every call.
+              - Built the **eval harness**: 52 reference scenarios and 23 attack cases (prompt extraction, injection through memory, reviews and product names), checked by tool-step assertions and an LLM judge, run in CI and weekly on live models. A model that yields to an attack leaves the chain.
+              - Used the evals to move the manager agent to a small model at the same pass rate and **15–20× lower cost** per run.
+              - Kept figures out of the model's hands: agents pick metrics and dimensions from a catalog and a compiler builds the SQL — the model never writes SQL.
+              - Put a human in control: 4 autonomy levels, approvals bound to a hash of the exact action, a per-customer kill switch and a journal of every agent step.
+              - Agent memory on **pgvector** embeddings, multi-tenancy on Postgres row-level security, **OpenTelemetry**, Grafana and **Langfuse** for traces, cost and alerts.
+
+              Stack: TypeScript, Node.js, Temporal, PostgreSQL, ClickHouse, Vercel AI SDK, Langfuse, OpenTelemetry, React, Docker.
+
+      - company: "Voicetrics"
+        companyUrl: "https://voicetrics.com"
+        jobs:
+          - name: "AI Engineer & Technical Owner"
+            date: "May 2026 - Present"
+            info:
+              content: "Own product: AI call analytics for businesses"
+            content: |
+              AI call analytics for businesses: it transcribes phone calls, scores each conversation against a sales checklist with an LLM and turns that into per-employee analytics, Telegram alerts and digests. Own product, built in Go with the AI modules in Python.
+
+              - Built the pipeline from a call recording to a manager's report: speech recognition, LLM classification of the call type, scoring against the matching checklist, loss-reason attribution and per-employee analytics.
+              - Benchmarked 11 LLMs on the hardest case — a hostile caller, where the model must not blame the employee — and chose the one that applied the rule; kept a deterministic guard in code where even that model fell short.
+              - Measured the unit cost of a scored call: the fixed prompt is about 84% of it, so cost barely depends on call length and pricing is per call, not per minute.
+              - Built a pluggable speech-to-text layer with four interchangeable engines, lazily loaded so unused heavy dependencies never enter memory.
+              - Ships two ways from one codebase: an on-prem Windows install and a multi-tenant cloud version. The scoring engine stays server-side behind an HTTP contract, so only the transcript — never the audio — leaves an on-prem install.
+
+              Stack: Go, Python, FastAPI, LLM and speech-to-text APIs, Linux VPS.
+
       - company: "Litmos"
         companyUrl: "https://www.litmos.com"
         jobs:
@@ -207,35 +251,51 @@ params:
     enable: true
     title: "Certifications"
     items:
-      - title: "Microsoft Certified: Azure Fundamentals (AZ-900)"
-        content: "Foundational knowledge of cloud concepts and Microsoft Azure services."
-        image: /images/achievement.jpg
-      - title: "Asynchronous Programming in C#"
-        content: "Certified proficiency in async/await patterns and concurrent programming in C#."
-        image: /images/achievement.jpg
       - title: "Building in Azure AI Foundry"
         content: "Hands-on experience building AI solutions with Azure AI Foundry (formerly Azure AI Studio)."
         image: /images/achievement.jpg
       - title: "Build AI Assistants with Azure AI Foundry"
         content: "Certified in building AI Assistants using Azure AI Foundry."
         image: /images/achievement.jpg
+      - title: "Microsoft Certified: Azure Fundamentals (AZ-900)"
+        content: "Foundational knowledge of cloud concepts and Microsoft Azure services."
+        image: /images/achievement.jpg
+      - title: "Asynchronous Programming in C#"
+        content: "Certified proficiency in async/await patterns and concurrent programming in C#."
+        image: /images/achievement.jpg
 
   projects:
     enable: true
-    title: "Side Projects"
+    title: "AI Products"
     items:
+      - title: "Workforix — AI Agent Teams"
+        content: >-
+          A platform of AI agent teams for marketplace sellers: a manager agent and specialists
+          that answer questions about sales and stock, report every morning and plan purchases,
+          acting only with human approval. I built the agent runtime on Temporal, a model gateway
+          with fallback chains over 6 providers, and an eval suite of 52 scenarios and 23 attack
+          cases. Pre-launch.
+        image: /images/projects/workforix.png
+        featured:
+          name: Website
+          link: https://workforix.ru
+        badges:
+          - "TypeScript"
+          - "LLM Agents"
+          - "Temporal"
+          - "Evals"
+          - "SaaS"
       - title: "Voicetrics — AI Call Analytics"
         content: >-
-          A production SaaS I own as technical owner, built in Go with the AI modules in Python: it transcribes business
-          phone calls, scores each conversation against a sales checklist with an LLM, and
-          turns that into per-employee analytics and Telegram alerts. Ships two ways from one
+          An AI call-analytics SaaS built in Go, with the AI modules in Python: it transcribes
+          business phone calls, scores each conversation against a sales checklist with an LLM, and
+          turns that into per-employee analytics, Telegram alerts and digests. Ships two ways from one
           codebase — an on-prem Windows install and a multi-tenant cloud version.
         image: /images/projects/voicetrics.png
         featured:
           name: Live demo
           link: https://voicetrics.com
         badges:
-          - "C#"
           - "Go"
           - "Python"
           - "LLM"
@@ -244,7 +304,7 @@ params:
 
   contact:
     enable: true
-    content: "I am open to new opportunities. Feel free to reach out!"
+    content: "I am open to AI engineering roles, remote or with relocation. Feel free to reach out!"
     btnName: "Email Me"
     btnLink: "mailto:hello@denismikhalev.dev"
 
