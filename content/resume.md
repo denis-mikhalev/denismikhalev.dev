@@ -27,7 +27,7 @@ AI engineer with a backend core. I build LLM systems end to end: agent runtimes,
 ## AI Engineering Experience
 
 ### AI Engineer & Technical Owner — Workforix
-**Oct 2026 — Present** &nbsp;|&nbsp; [workforix.ru](https://workforix.ru) &nbsp;|&nbsp; AI agent teams for marketplace sellers · own product, pre-launch
+**Oct 2026 — Present** &nbsp;|&nbsp; [workforix.ru](https://workforix.ru) &nbsp;|&nbsp; AI agent teams for marketplace sellers · pre-launch
 
 - Built the agent runtime: an LLM tool-calling loop inside **Temporal** workflows (task = workflow, model or tool call = activity, approval = signal), so a run resumes from the same step after a worker crash.
 - Built a **model gateway** over 6 providers and 19 models: an agent asks for a tier, not a model; the gateway picks a fallback chain allowed for the data class, enforces budgets and records the token cost of every call.
@@ -38,7 +38,7 @@ AI engineer with a backend core. I build LLM systems end to end: agent runtimes,
 - Stack: **TypeScript**, Temporal, PostgreSQL, ClickHouse, Vercel AI SDK, Langfuse, OpenTelemetry, React.
 
 ### AI Engineer & Technical Owner — Voicetrics
-**May 2026 — Present** &nbsp;|&nbsp; [voicetrics.com](https://voicetrics.com) &nbsp;|&nbsp; AI call analytics for businesses · own product · **Go**, **Python**
+**May 2026 — Present** &nbsp;|&nbsp; [voicetrics.com](https://voicetrics.com) &nbsp;|&nbsp; AI call analytics for businesses · **Go**, **Python**
 
 - Built the pipeline from a call recording to a manager's report: speech recognition, LLM classification of the call type, scoring against the matching sales checklist, loss-reason attribution and per-employee analytics.
 - Benchmarked 11 LLMs on the hardest case, a hostile caller where the model must not blame the employee: chose the one that applied the rule and kept a deterministic guard in code where even it fell short.

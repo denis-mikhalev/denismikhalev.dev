@@ -134,7 +134,7 @@ params:
   experience:
     enable: true
     items:
-      # Workforix and Voicetrics are own products built alongside the full-time role.
+      # Workforix and Voicetrics come first: they carry the AI engineering work.
       # Every figure below was counted in the product repositories on 2026-12-06 and is repeated
       # in the Workforix project card and in content/resume.md: recount before changing them,
       # and change all three.
@@ -144,9 +144,9 @@ params:
           - name: "AI Engineer & Technical Owner"
             date: "Oct 2026 - Present"
             info:
-              content: "Own product, pre-launch: AI agent teams for marketplace sellers"
+              content: "Pre-launch: AI agent teams for marketplace sellers"
             content: |
-              A platform where teams of AI agents work with a seller's marketplace data — on a schedule, on events and on request — and take important actions only after a human approves. Own product, pre-launch; I am responsible for the architecture and the code.
+              A platform where teams of AI agents work with a seller's marketplace data — on a schedule, on events and on request — and take important actions only after a human approves. Pre-launch; as technical owner I am responsible for the architecture and the code.
 
               - Designed and built the agent runtime: an LLM tool-calling loop inside **Temporal** workflows, where a task is a workflow, each model or tool call is an activity and a human approval is a signal — a run resumes from the same step after a worker crash.
               - Built a **model gateway** over 6 providers and 19 models (Anthropic, OpenAI, Qwen, DeepSeek, Yandex, GigaChat): an agent asks for a tier, not a model; the gateway picks a fallback chain allowed for the data class, enforces budgets and records the token cost of every call.
@@ -164,9 +164,9 @@ params:
           - name: "AI Engineer & Technical Owner"
             date: "May 2026 - Present"
             info:
-              content: "Own product: AI call analytics for businesses"
+              content: "AI call analytics for businesses"
             content: |
-              AI call analytics for businesses: it transcribes phone calls, scores each conversation against a sales checklist with an LLM and turns that into per-employee analytics, Telegram alerts and digests. Own product, built in Go with the AI modules in Python.
+              AI call analytics for businesses: it transcribes phone calls, scores each conversation against a sales checklist with an LLM and turns that into per-employee analytics, Telegram alerts and digests. Built in Go with the AI modules in Python.
 
               - Built the pipeline from a call recording to a manager's report: speech recognition, LLM classification of the call type, scoring against the matching checklist, loss-reason attribution and per-employee analytics.
               - Benchmarked 11 LLMs on the hardest case — a hostile caller, where the model must not blame the employee — and chose the one that applied the rule; kept a deterministic guard in code where even that model fell short.
