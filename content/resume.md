@@ -4,6 +4,9 @@ date: 2025-01-01
 draft: false
 layout: "resume"
 description: "AI Engineer (LLM agents, evals, model gateways) — Resume"
+# The Workforix figures below (providers, models, eval scenarios, attack cases) were counted in
+# the product repository on 2026-12-06 and are repeated in hugo.yaml: recount before changing
+# them, and change both files.
 ---
 
 # Denis Mikhalev
@@ -21,7 +24,7 @@ AI engineer with a backend core. I build LLM systems end to end: agent runtimes,
 
 ---
 
-## AI Engineering
+## AI Engineering Experience
 
 ### AI Engineer & Technical Owner — Workforix
 **Oct 2026 — Present** &nbsp;|&nbsp; [workforix.ru](https://workforix.ru) &nbsp;|&nbsp; AI agent teams for marketplace sellers · own product, pre-launch
@@ -45,7 +48,7 @@ AI engineer with a backend core. I build LLM systems end to end: agent runtimes,
 
 ---
 
-## Experience
+## Software Engineering Experience
 
 ### Full-stack Software Engineer — Litmos
 **May 2023 — Present** &nbsp;|&nbsp; US-based SaaS LMS platform
@@ -111,4 +114,4 @@ Building in Azure AI Foundry · Build AI Assistants with Azure AI Foundry · Mic
 
 **Architecture & Integrations:** Distributed Systems, Event-Driven Architecture, Microservices, Multi-Tenant SaaS, CQRS, REST, SOAP, GraphQL, Salesforce
 
-**Testing & Practices:** xUnit, NUnit, Moq, Selenium, Playwright, SonarQube, CI/CD (GitHub Actions, Azure DevOps, Jenkins), Git
+**Testing & Practices:** xUnit, NUnit, Moq, Selenium, Playwright, SonarQube, CI/CD (GitHub Actions, Azure DevOps, Jenkins), Performance Optimization, Git
